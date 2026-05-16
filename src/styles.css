@@ -1,0 +1,268 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ========================================================================
+ * MAHABHARATA UNIVERSE — Divine Gold & Obsidian Design System
+ * Cinematic, divine, ancient-yet-futuristic
+ * ====================================================================== */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-glow: var(--gold-glow);
+  --color-ember: var(--ember);
+  --color-crimson: var(--crimson);
+
+  --font-display: "Cormorant Garamond", "Cormorant", serif;
+  --font-sans: "Karla", system-ui, sans-serif;
+
+  --animate-fade-in: fade-in 0.8s ease-out both;
+  --animate-fade-up: fade-up 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-shimmer: shimmer 3s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-ember: ember 8s linear infinite;
+  --animate-glow-pulse: glow-pulse 3.5s ease-in-out infinite;
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Obsidian backdrop */
+  --background: oklch(0.12 0.012 60);
+  --foreground: oklch(0.94 0.02 80);
+
+  --card: oklch(0.16 0.014 60);
+  --card-foreground: oklch(0.94 0.02 80);
+
+  --popover: oklch(0.14 0.014 60);
+  --popover-foreground: oklch(0.94 0.02 80);
+
+  /* Divine gold */
+  --primary: oklch(0.78 0.14 82);
+  --primary-foreground: oklch(0.12 0.012 60);
+
+  --secondary: oklch(0.22 0.018 60);
+  --secondary-foreground: oklch(0.94 0.02 80);
+
+  --muted: oklch(0.2 0.014 60);
+  --muted-foreground: oklch(0.68 0.025 80);
+
+  --accent: oklch(0.32 0.06 60);
+  --accent-foreground: oklch(0.96 0.04 82);
+
+  --destructive: oklch(0.55 0.2 25);
+  --destructive-foreground: oklch(0.98 0.01 60);
+
+  --border: oklch(0.28 0.025 70 / 60%);
+  --input: oklch(0.22 0.018 60);
+  --ring: oklch(0.78 0.14 82);
+
+  /* Bespoke tokens */
+  --gold: oklch(0.78 0.14 82);
+  --gold-glow: oklch(0.88 0.16 88);
+  --ember: oklch(0.7 0.18 45);
+  --crimson: oklch(0.45 0.18 25);
+
+  /* Gradients */
+  --gradient-divine: radial-gradient(
+    ellipse at top,
+    oklch(0.32 0.12 75 / 0.55),
+    transparent 60%
+  );
+  --gradient-gold: linear-gradient(
+    135deg,
+    oklch(0.78 0.14 82),
+    oklch(0.88 0.16 88) 50%,
+    oklch(0.6 0.12 70)
+  );
+  --gradient-obsidian: linear-gradient(
+    180deg,
+    oklch(0.1 0.01 60) 0%,
+    oklch(0.14 0.014 60) 100%
+  );
+  --gradient-ember: radial-gradient(
+    circle at 50% 100%,
+    oklch(0.55 0.18 40 / 0.4),
+    transparent 70%
+  );
+
+  /* Shadows */
+  --shadow-gold: 0 0 40px oklch(0.78 0.14 82 / 0.25),
+    0 0 80px oklch(0.78 0.14 82 / 0.1);
+  --shadow-elevated: 0 20px 60px -20px oklch(0 0 0 / 0.7),
+    0 0 0 1px oklch(0.78 0.14 82 / 0.08);
+  --shadow-cinematic: 0 30px 80px -30px oklch(0 0 0 / 0.85);
+}
+
+.dark {
+  /* App is dark by default — keep tokens identical */
+  --background: oklch(0.12 0.012 60);
+  --foreground: oklch(0.94 0.02 80);
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes ember {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  10% { opacity: 0.8; }
+  100% { transform: translateY(-120vh) translateX(40px); opacity: 0; }
+}
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px oklch(0.78 0.14 82 / 0.3), 0 0 40px oklch(0.78 0.14 82 / 0.15); }
+  50% { box-shadow: 0 0 40px oklch(0.78 0.14 82 / 0.55), 0 0 80px oklch(0.78 0.14 82 / 0.25); }
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+
+  html, body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, oklch(0.3 0.1 75 / 0.25), transparent),
+      radial-gradient(ellipse 60% 40% at 80% 100%, oklch(0.4 0.15 40 / 0.12), transparent),
+      var(--gradient-obsidian);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: oklch(0.78 0.14 82 / 0.35);
+    color: oklch(0.98 0.02 80);
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: oklch(0.14 0.012 60); }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, oklch(0.4 0.08 75), oklch(0.3 0.06 75));
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+  .font-sans { font-family: var(--font-sans); }
+
+  .text-gold { color: var(--gold); }
+  .bg-gold { background: var(--gold); }
+  .border-gold { border-color: var(--gold); }
+
+  .gradient-text-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .shimmer-text {
+    background: linear-gradient(
+      90deg,
+      oklch(0.78 0.14 82) 0%,
+      oklch(0.96 0.18 88) 50%,
+      oklch(0.78 0.14 82) 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: var(--animate-shimmer);
+  }
+
+  .glass-panel {
+    background: oklch(0.16 0.014 60 / 0.55);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid oklch(0.78 0.14 82 / 0.12);
+  }
+
+  .glass-card {
+    background: linear-gradient(
+      145deg,
+      oklch(0.2 0.018 60 / 0.7),
+      oklch(0.14 0.012 60 / 0.7)
+    );
+    backdrop-filter: blur(16px);
+    border: 1px solid oklch(0.78 0.14 82 / 0.1);
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .divine-glow {
+    box-shadow: var(--shadow-gold);
+  }
+
+  .gold-border {
+    position: relative;
+  }
+  .gold-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, oklch(0.78 0.14 82 / 0.5), transparent 50%, oklch(0.78 0.14 82 / 0.3));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+}
